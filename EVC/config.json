@@ -296,7 +296,7 @@
        "ConstTrainDataValues":[
          {
             "Field":"TrainCategory",
-            "Value":"PASS 3"
+            "Value":"TILT 2"
          },
          {
              "Field":"AxleLoadCategory",
@@ -320,7 +320,7 @@
        "ConstTrainDataValues":[
          {
             "Field":"TrainCategory",
-            "Value":"PASS 3"
+            "Value":"TILT 2"
          },
          {
              "Field":"AxleLoadCategory",

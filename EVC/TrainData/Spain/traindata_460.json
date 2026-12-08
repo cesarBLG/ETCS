@@ -2,7 +2,7 @@
 	"TEBC" : {
         "length": 80,
         "speed": 180,
-        "cant_deficiency": 150,
+        "cant_deficiency": 180,
         "t_traction_cutoff": 0.3,
         "airtight": 1,
         "axle_load_category": "C2",
@@ -70,7 +70,7 @@
 	"TEAC" : {
         "length": 97,
         "speed": 180,
-        "cant_deficiency": 150,
+        "cant_deficiency": 180,
         "t_traction_cutoff": 0.3,
         "airtight": 1,
         "axle_load_category": "C2",
