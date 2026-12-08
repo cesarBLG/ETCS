@@ -288,6 +288,54 @@
          }
       ]
     },
+    "460":{
+       "TrainData":"TrainData/Spain/traindata_460.json",
+       "SpeedDial":200,
+       "STMLayout":"stm_siemens.json",
+       "AutomaticSpeedControl":true,
+       "ConstTrainDataValues":[
+         {
+            "Field":"TrainCategory",
+            "Value":"TILT 2"
+         },
+         {
+             "Field":"AxleLoadCategory",
+             "Value":"C2"
+         },
+         {
+             "Field":"LoadingGauge",
+             "Value":"G1"
+         },
+         {
+             "Field":"Airtight",
+             "Value":"Yes"
+         }
+      ]
+    },
+    "480":{
+       "TrainData":"TrainData/Spain/traindata_480.json",
+       "SpeedDial":250,
+       "STMLayout":"stm_siemens.json",
+       "AutomaticSpeedControl":true,
+       "ConstTrainDataValues":[
+         {
+            "Field":"TrainCategory",
+            "Value":"TILT 2"
+         },
+         {
+             "Field":"AxleLoadCategory",
+             "Value":"C2"
+         },
+         {
+             "Field":"LoadingGauge",
+             "Value":"G1"
+         },
+         {
+             "Field":"Airtight",
+             "Value":"Yes"
+         }
+      ]
+    },
     "465":{
        "TrainData":"TrainData/Spain/traindata_CiviaA.json",
        "SpeedDial":250,
