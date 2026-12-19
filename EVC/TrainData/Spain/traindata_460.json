@@ -10,6 +10,7 @@
         "traction_systems": [
             {"name": "DC3kV", "nid_ctraction": 15},
             {"name": "DC3kV", "nid_ctraction": 16},
+            {"name": "DC1.5kV", "nid_ctraction": 0},
             {"name": "AC25kV", "nid_ctraction": 17},
             {"name": "AC25kV", "nid_ctraction": 18}
         ],
@@ -78,6 +79,7 @@
         "traction_systems": [
             {"name": "DC3kV", "nid_ctraction": 15},
             {"name": "DC3kV", "nid_ctraction": 16},
+            {"name": "DC1.5kV", "nid_ctraction": 0},
             {"name": "AC25kV", "nid_ctraction": 17},
             {"name": "AC25kV", "nid_ctraction": 18}
         ],
@@ -146,6 +148,7 @@
         "traction_systems": [
             {"name": "DC3kV", "nid_ctraction": 15},
             {"name": "DC3kV", "nid_ctraction": 16},
+            {"name": "DC1.5kV", "nid_ctraction": 0},
             {"name": "AC25kV", "nid_ctraction": 17},
             {"name": "AC25kV", "nid_ctraction": 18}
         ],
@@ -214,6 +217,7 @@
         "traction_systems": [
             {"name": "DC3kV", "nid_ctraction": 15},
             {"name": "DC3kV", "nid_ctraction": 16},
+            {"name": "DC1.5kV", "nid_ctraction": 0},
             {"name": "AC25kV", "nid_ctraction": 17},
             {"name": "AC25kV", "nid_ctraction": 18}
         ],
