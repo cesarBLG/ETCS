@@ -331,7 +331,7 @@ optional<distance> get_reference_location(bg_id bg, bool linked, bool check_pass
             if (passed || !check_passed) {
                 auto link = get_linked_bg_location(bg);
                 if (link)
-                    return distance(link->first, solr->position.orientation);
+                    return distance(solr->position.dist, solr->position.orientation) + link->first;
             }
         }
     }
@@ -485,7 +485,7 @@ void delete_linking()
 }
 void delete_linking(const distance &d)
 {
-    if (link_expected != linking.end() && link_expected->min() > d.min)
+    if (link_expected != linking.end() && link_expected->dist > d.min)
         link_expected = linking.end();
     for (auto it = linking.begin(); it != linking.end(); ++it) {
         if (it->dist > d.min) {
