@@ -816,9 +816,7 @@ bool handle_radio_message(std::shared_ptr<euroradio_message> message, communicat
                 break;
             case 34:{
                 auto *taf = (taf_request_message*)message.get();
-                if (!((taf->Q_DIR == taf->Q_DIR.Nominal && dir == 1) && (taf->Q_DIR == taf->Q_DIR.Reverse && dir == 0))) {
-                    info = new taf_request_information();
-                }
+                info = new taf_request_information();
                 break;
             }
             case 40:
