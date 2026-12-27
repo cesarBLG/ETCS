@@ -1379,6 +1379,18 @@
                 "D4",
                 "D4XL"
              ]
+          },
+          {
+             "Field":"TrainCategory",
+             "Value":[
+                "FP 1",
+                "FP 2",
+                "FP 3",
+                "FP 4",
+                "FG 1",
+                "FG 2",
+                "FG 3"
+             ]
           }
        ]
     },
@@ -1395,6 +1407,17 @@
                 "D4",
                 "D4XL"
              ]
+          },
+          {
+             "Field":"TrainCategory",
+             "Value":[
+                "FP 1",
+                "FP 2",
+                "FP 3",
+                "FG 1",
+                "FG 2",
+                "FG 3"
+             ]
           }
        ]
     },
@@ -1410,6 +1433,17 @@
                 "D3",
                 "D4",
                 "D4XL"
+             ]
+          },
+          {
+             "Field":"TrainCategory",
+             "Value":[
+                "FP 1",
+                "FP 2",
+                "FP 3",
+                "FG 1",
+                "FG 2",
+                "FG 3"
              ]
           }
        ]
@@ -1754,4 +1788,3 @@
       ]
     }
  }
- 
