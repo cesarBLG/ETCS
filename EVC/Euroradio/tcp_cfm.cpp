@@ -465,5 +465,5 @@ void initialize_cfm(FdPoller &po)
     }).detach();
     auto contents = platform->read_file("radio_domain.conf");
     if (contents)
-        radio_domain = contents->substr(0, contents->find('\n'));
+        radio_domain = contents->substr(0, contents->find_first_of("\r\n"));
 }
