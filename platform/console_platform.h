@@ -30,7 +30,7 @@ private:
 
 	PlatformUtil::FulfillerList<void> on_quit_request_list;
 	PlatformUtil::FulfillerList<void> on_quit_list;
-	std::multimap<int, PlatformUtil::Fulfiller<void>> timer_queue;
+	std::multimap<int64_t, PlatformUtil::Fulfiller<void>> timer_queue;
 
 	ConsoleFdPoller poller;
 

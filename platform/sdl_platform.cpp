@@ -133,6 +133,12 @@ SdlPlatform::SdlPlatform(float virtual_w, float virtual_h, const std::vector<std
 	audio_volume = 100;
 	SDL_ResumeAudioStreamDevice(audio_stream);
 
+#ifdef WITH_OR_SCREENS
+	std::string screen_url = get_config("screenUrl");
+	if (!screen_url.empty())
+		screen_sender = std::make_unique<ScreenSender>(screen_url, std::stoi(get_config("screenFps", "20")));
+#endif
+
 	running = true;
 	present_count = 0;
 
@@ -140,6 +146,9 @@ SdlPlatform::SdlPlatform(float virtual_w, float virtual_h, const std::vector<std
 }
 
 SdlPlatform::~SdlPlatform() {
+#ifdef WITH_OR_SCREENS
+	screen_sender.reset();
+#endif
 	timer_queue.clear();
 	on_close_list.clear();
 	on_quit_list.clear();
@@ -289,6 +298,17 @@ void SdlPlatform::event_loop() {
 		while (poll_sdl())
 			idle = false;
 
+#ifdef WITH_OR_SCREENS
+		if (screen_sender) {
+			for (InputEvent ev : screen_sender->take_input()) {
+				ev.x /= std::abs(s);
+				ev.y /= std::abs(s);
+				on_input_list.fulfill_all(ev, false);
+				idle = false;
+			}
+		}
+#endif
+
 		int64_t now = get_timer();
 		if (!timer_queue.empty() && timer_queue.begin()->first <= now) {
 			idle = false;
@@ -314,6 +334,15 @@ void SdlPlatform::event_loop() {
 				SDL_SetRenderDrawColor(sdlrend, 0, 0, 0, alpha);
 				SDL_RenderFillRect(sdlrend, NULL);
 			}
+
+#ifdef WITH_OR_SCREENS
+			if (screen_sender) {
+				// s is negative if the screen is rotated 180 degrees, being (ox, oy) the bottom right corner
+				float w = virtual_w * std::abs(s), h = virtual_h * std::abs(s);
+				SDL_Rect area { (int)std::lround(rotate ? ox - w : ox), (int)std::lround(rotate ? oy - h : oy), (int)std::lround(w), (int)std::lround(h) };
+				screen_sender->capture(sdlrend, area, rotate);
+			}
+#endif
 
 			SDL_RenderPresent(sdlrend);
 			SDL_SetRenderDrawColor(sdlrend, 0, 0, 0, 255);

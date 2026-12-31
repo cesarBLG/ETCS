@@ -17,6 +17,9 @@
 #include "libc_time_impl.h"
 #include "fstream_file_impl.h"
 #include "console_fd_poller.h"
+#ifdef WITH_OR_SCREENS
+#include "screen_sender.h"
+#endif
 
 class SdlPlatform final : public UiPlatform {
 private:
@@ -68,6 +71,9 @@ private:
 	PlatformUtil::FulfillerList<InputEvent> on_input_list;
 	int brightness = 100;
 	int present_count;
+#ifdef WITH_OR_SCREENS
+	std::unique_ptr<ScreenSender> screen_sender;
+#endif
 	bool running;
 	std::map<std::string, std::string, std::less<>> ini_items;
 	void load_config(const std::vector<std::string>& args);

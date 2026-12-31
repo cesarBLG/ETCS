@@ -28,9 +28,6 @@ build_android() {
 }
 build_win32() {
         build win32 -DETCS_VENDORED=ON -DETCS_PACK_VENDORED=ON -DCMAKE_TOOLCHAIN_FILE=utils/TC-mingw.cmake -DCMAKE_INSTALL_PREFIX=/
-        cp -p $(x86_64-w64-mingw32-gcc -print-file-name=libwinpthread-1.dll) dist/win32/
-        cp -p $(x86_64-w64-mingw32-gcc -print-file-name=libstdc++-6.dll) dist/win32/
-        cp -p $(x86_64-w64-mingw32-gcc -print-file-name=libgcc_s_seh-1.dll) dist/win32/
         package win32
 }
 ETCS_DIR="${ETCS_DIR:-$HOME/ETCS}"
